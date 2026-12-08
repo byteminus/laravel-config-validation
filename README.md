@@ -5,7 +5,7 @@ Check Laravel Rust configuration at boot and get all validation failures for a s
 Requires Laravel Rust 0.2 and Rust 1.99 or later.
 
 ```sh
-cargo add laravel-config-validation --git https://github.com/byteminus/laravel-config-validation --tag v0.1.0
+cargo add laravel-config-validation --git https://github.com/byteminus/laravel-config-validation --tag v1.0.0
 ```
 
 Implement validation for a registered configuration section.
