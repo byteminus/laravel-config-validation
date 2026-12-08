@@ -1,0 +1,17 @@
+[package]
+name = "laravel-config-validation"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Aggregate startup configuration validation for Laravel Rust"
+license = "MIT"
+repository = "https://github.com/byteminus/laravel-config-validation"
+readme = "README.md"
+keywords = ["laravel", "configuration", "validation"]
+categories = ["config"]
+
+[dependencies]
+laravel-rust = { version = "0.2", default-features = false }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt"] }
