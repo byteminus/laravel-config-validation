@@ -40,7 +40,10 @@ fn application(settings: Option<InventoryConfig>) -> Application {
 
 #[tokio::test]
 async fn invalid_application_configuration_fails_boot() {
-    let app = application(Some(InventoryConfig { endpoint: None, batch_size: 0 }));
+    let app = application(Some(InventoryConfig {
+        endpoint: None,
+        batch_size: 0,
+    }));
     let error = app.boot().await.unwrap_err();
     let diagnostic = format!("{error:?}");
     assert!(diagnostic.contains("INVENTORY_ENDPOINT"), "{diagnostic}");
@@ -51,7 +54,10 @@ async fn invalid_application_configuration_fails_boot() {
 async fn missing_section_yields_a_diagnostic() {
     let error = application(None).boot().await.unwrap_err();
     let diagnostic = format!("{error:?}");
-    assert!(diagnostic.contains("must be registered with Laravel"), "{diagnostic}");
+    assert!(
+        diagnostic.contains("must be registered with Laravel"),
+        "{diagnostic}"
+    );
 }
 
 #[tokio::test]

@@ -33,7 +33,11 @@ impl fmt::Display for ConfigErrors {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(formatter, "invalid configuration")?;
         for violation in &self.0 {
-            write!(formatter, "\n- {}: {}", violation.field, violation.requirement)?;
+            write!(
+                formatter,
+                "\n- {}: {}",
+                violation.field, violation.requirement
+            )?;
         }
         Ok(())
     }
@@ -51,14 +55,12 @@ impl Validator {
     /// Records a failure unless the condition is true.
     ///
     /// Pass a diagnostic requirement safe to display in application logs.
-    pub fn check(
-        &mut self,
-        field: &'static str,
-        condition: bool,
-        requirement: impl Into<String>,
-    ) {
+    pub fn check(&mut self, field: &'static str, condition: bool, requirement: impl Into<String>) {
         if !condition {
-            self.violations.push(Violation { field, requirement: requirement.into() });
+            self.violations.push(Violation {
+                field,
+                requirement: requirement.into(),
+            });
         }
     }
 
@@ -72,12 +74,7 @@ impl Validator {
     }
 
     /// Requires an integer in an inclusive range.
-    pub fn require_range<T>(
-        &mut self,
-        field: &'static str,
-        value: T,
-        allowed: RangeInclusive<T>,
-    )
+    pub fn require_range<T>(&mut self, field: &'static str, value: T, allowed: RangeInclusive<T>)
     where
         T: fmt::Display + PartialOrd,
     {
@@ -85,7 +82,11 @@ impl Validator {
             self.check(
                 field,
                 false,
-                format!("must be between {} and {} inclusive", allowed.start(), allowed.end()),
+                format!(
+                    "must be between {} and {} inclusive",
+                    allowed.start(),
+                    allowed.end()
+                ),
             );
         }
     }
